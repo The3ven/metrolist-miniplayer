@@ -5,6 +5,7 @@
 #include "DisplayModule.h"
 #include "Config.h"
 #include <math.h>
+#include <ArduinoJson.h>
 
 // ---------------------------------------------------------------------------
 //  Custom 5x8 glyphs. Slots 0..1 are icons; slots 3..7 are progress-bar fills
@@ -103,6 +104,42 @@ void DisplayModule::setBacklight(uint8_t duty) {
 #endif
 }
 
+String DisplayModule::statusJson() const {
+    JsonDocument doc;
+    doc["backlight"] = _backlightOn;
+    doc["bright"] = _brightness * 10;   // 10..100
+    doc["dancing"] = (_mode == Mode::DANCING);
+    String out;
+    serializeJson(doc, out);
+    return out;
+}
+
+void DisplayModule::applyAction(const String& key, const String& value) {
+    if (key == "backlight") {
+        const bool on = (value == "1" || value == "true" || value == "on");
+        _backlightOn = on;
+        setBacklight(on ? brightnessDuty() : 0);
+    } else if (key == "bright") {
+        int pct = value.toInt();
+        if (pct < 10) pct = 10;
+        if (pct > 100) pct = 100;
+        _brightness = static_cast<uint8_t>((pct + 5) / 10); // 10..100 -> 1..10
+        if (_backlightOn) setBacklight(brightnessDuty());
+        saveSettings();
+    } else if (key == "mode") {
+        const bool wantDancing = (value == "dancing" || value == "1" || value == "true");
+        Mode want = wantDancing ? Mode::DANCING : Mode::NOW_PLAYING;
+        if (want != _mode) {
+            _mode = want;
+            programGlyphs(_mode);
+            _lcd.clear();
+            invalidateCache();
+            for (auto& v : _danceH) v = 0.0f;
+            saveSettings();
+        }
+    }
+}
+
 void DisplayModule::showSplash(const char* status) {
     _splash = true;
     showMessage("  Metrolist Player", ("  v" MINIPLAYER_VERSION), "", status);
@@ -146,7 +183,10 @@ void DisplayModule::tick(const NowPlaying& np) {
     writeRowIfChanged(0, marquee(np.title.length() ? np.title : String("(no title)"),
                                  lcd::COLS, _scrollOffset));
     writeRowIfChanged(1, marquee(np.artist, lcd::COLS, _scrollOffset));
-    writeRowIfChanged(2, marquee(np.album, lcd::COLS, _scrollOffset));
+    // Row 2 shows the current lyric line when the app provides one; otherwise it
+    // falls back to the album name (the classic 4-line layout).
+    writeRowIfChanged(2, marquee((_lyricsOn && np.lyricLine.length()) ? np.lyricLine : np.album,
+                                 lcd::COLS, _scrollOffset));
     writeRowIfChanged(3, buildProgressRow(np));
 }
 
@@ -160,10 +200,13 @@ void DisplayModule::renderDancing(const NowPlaying& np) {
     // For the simulated fallback only: a slow swell that "breathes" with energy.
     const float energy = playing ? (0.55f + 0.45f * sinf(now * 0.0021f)) : 0.0f;
 
-    // Top two rows keep the song identity (scrolling).
+    // Top two rows keep the song identity (scrolling). When a lyric line is
+    // available it takes the second row (title stays on the first) so the words
+    // are visible even in the 2-text-row dancing layout.
     writeRowIfChanged(0, marquee(np.title.length() ? np.title : String("(no title)"),
                                  lcd::COLS, _scrollOffset));
-    writeRowIfChanged(1, marquee(np.artist, lcd::COLS, _scrollOffset));
+    writeRowIfChanged(1, marquee((_lyricsOn && np.lyricLine.length()) ? np.lyricLine : np.artist,
+                                 lcd::COLS, _scrollOffset));
 
     String top, bot;
     top.reserve(lcd::COLS);
@@ -282,12 +325,13 @@ String DisplayModule::formatTime(long ms) {
 //  On-device settings menu + persisted preferences
 // ===========================================================================
 namespace {
-constexpr int MENU_COUNT  = 8;
-constexpr int ITEM_WIFI   = 5;
-constexpr int ITEM_REBOOT = 6;
-constexpr int ITEM_EXIT   = 7;
+constexpr int MENU_COUNT  = 9;
+constexpr int ITEM_WIFI   = 6;
+constexpr int ITEM_REBOOT = 7;
+constexpr int ITEM_EXIT   = 8;
 const char* const MENU_NAMES[MENU_COUNT] = {
-    "Mode", "Bright", "Sens", "Bar Fall", "Scroll", "WiFi Reset", "Reboot", "Exit"};
+    "Mode", "Bright", "Sens", "Bar Fall", "Scroll", "Lyrics",
+    "WiFi Reset", "Reboot", "Exit"};
 const char* const LMH[3] = {"Low", "Med", "High"};
 const char* const SMF[3] = {"Slow", "Med", "Fast"};
 }  // namespace
@@ -299,6 +343,7 @@ void DisplayModule::loadSettings() {
     _sensitivity = constrain(static_cast<int>(_prefs.getUChar("sens", 1)), 0, 2);
     _fall        = constrain(static_cast<int>(_prefs.getUChar("fall", 1)), 0, 2);
     _scroll      = constrain(static_cast<int>(_prefs.getUChar("scroll", 1)), 0, 2);
+    _lyricsOn    = _prefs.getBool("lyr", true);
     _prefs.end();
     _mode = (modeI == 0) ? Mode::NOW_PLAYING : Mode::DANCING;
 }
@@ -310,6 +355,7 @@ void DisplayModule::saveSettings() {
     _prefs.putUChar("sens", _sensitivity);
     _prefs.putUChar("fall", _fall);
     _prefs.putUChar("scroll", _scroll);
+    _prefs.putBool("lyr", _lyricsOn);
     _prefs.end();
 }
 
@@ -354,11 +400,27 @@ void DisplayModule::menuNav(int delta) {
             case 2: _sensitivity = constrain(static_cast<int>(_sensitivity) + delta, 0, 2); break;
             case 3: _fall        = constrain(static_cast<int>(_fall) + delta, 0, 2); break;
             case 4: _scroll      = constrain(static_cast<int>(_scroll) + delta, 0, 2); break;
+            case 5: _lyricsOn    = !_lyricsOn; break;
             default: break;
         }
     } else {
         _menuIndex = constrain(_menuIndex + delta, 0, MENU_COUNT - 1);
     }
+}
+
+void DisplayModule::menuAdjust(int delta) {
+    if (!_menuActive) return;
+    switch (_menuIndex) {
+        case 0: _mode = (_mode == Mode::DANCING) ? Mode::NOW_PLAYING : Mode::DANCING; applySettings(); break;
+        case 1: _brightness  = constrain(_brightness + delta, 1, 10); applySettings(); break;
+        case 2: _sensitivity = constrain(static_cast<int>(_sensitivity) + delta, 0, 2); break;
+        case 3: _fall        = constrain(static_cast<int>(_fall) + delta, 0, 2); break;
+        case 4: _scroll      = constrain(static_cast<int>(_scroll) + delta, 0, 2); break;
+        case 5: _lyricsOn    = !_lyricsOn; break;
+        default: return;  // action item (WiFi reset / reboot / exit) has no value
+    }
+    saveSettings();
+    invalidateCache();
 }
 
 void DisplayModule::menuSelect() {
@@ -397,6 +459,7 @@ String DisplayModule::menuValue(int index) const {
         case 2: return String(LMH[_sensitivity]);
         case 3: return String(SMF[_fall]);
         case 4: return String(SMF[_scroll]);
+        case 5: return _lyricsOn ? String("On") : String("Off");
         default: return String();  // action items
     }
 }

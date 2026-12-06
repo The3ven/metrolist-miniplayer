@@ -17,6 +17,7 @@
 #include "InputModule.h"
 #include "NowPlaying.h"
 #include "NetworkModule.h"
+#include <ArduinoJson.h>
 
 // --- Global singletons (lifetime = whole program) -------------------------
 /// 4-bit HD44780 panel on the configured pins.
@@ -71,17 +72,20 @@ void setup() {
     g_input.setHandler([](ControlEvent e) {
         if (g_display.menuActive()) {
             switch (e) {
-                case ControlEvent::VOL_UP:
-                case ControlEvent::NEXT:        g_display.menuNav(+1); break;
-                case ControlEvent::VOL_DOWN:
-                case ControlEvent::PREV:        g_display.menuNav(-1); break;
+                case ControlEvent::VOL_UP:      g_display.menuNav(-1); break;
+                case ControlEvent::VOL_DOWN:    g_display.menuNav(+1); break;
+                case ControlEvent::NEXT:        g_display.menuAdjust(+1); break;
+                case ControlEvent::PREV:        g_display.menuAdjust(-1); break;
+                case ControlEvent::SELECT:      // MODE tap = choose / toggle item
                 case ControlEvent::PLAY_PAUSE:  g_display.menuSelect(); break;
-                case ControlEvent::MODE_TOGGLE: g_display.menuBack(); break;
+                case ControlEvent::MODE_TOGGLE: // MODE hold / knob long-press = back
+                                                g_display.menuBack(); break;
                 default: break;
             }
             return;
         }
-        if (e == ControlEvent::MODE_TOGGLE) {
+        // MODE tap/hold opens the settings menu; everything else goes to the app.
+        if (e == ControlEvent::SELECT || e == ControlEvent::MODE_TOGGLE) {
             g_display.openMenu();
             return;
         }
@@ -94,6 +98,27 @@ void setup() {
         } else if (strcmp(a, "reboot") == 0) {
             ESP.restart();
         }
+    });
+
+    // Portal/API display hooks.
+    g_network.setDisplayStatusProvider([]() -> String { return g_display.statusJson(); });
+    g_network.setDisplayActionHandler([](const String& key, const String& value) {
+        g_display.applyAction(key, value);
+    });
+    // Raw ladder sample + min/max window (for /api/input calibration). ?reset=1 clears.
+    g_network.setInputStatusProvider([](bool reset) -> String {
+        if (reset) g_input.resetWindow();
+        JsonDocument doc;
+        doc["raw"] = g_input.lastLadderRaw();
+        doc["min"] = g_input.windowMin();
+        doc["max"] = g_input.windowMax();
+        doc["n"]   = g_input.windowCount();
+        doc["sw"]  = digitalRead(pins::ENCODER_SW);
+        doc["clk"] = digitalRead(pins::ENCODER_CLK);
+        doc["dt"]  = digitalRead(pins::ENCODER_DT);
+        String out;
+        serializeJson(doc, out);
+        return out;
     });
 
     g_display.showMessage("  Metrolist Player", "", "  Connecting WiFi", "  (AP: Metrolist-Display)");

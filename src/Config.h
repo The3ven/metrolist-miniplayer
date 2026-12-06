@@ -52,19 +52,30 @@ constexpr uint8_t  DEFAULT_DUTY = 200;   ///< Power-on brightness
 }  // namespace backlight
 
 // ---------------------------------------------------------------------------
-//  Analog button-ladder thresholds (10-bit ADC, 0..1023). Values inherited
-//  from SpotifyDesk; retune with the calibration print in InputModule.
+//  Analog button-ladder thresholds (10-bit ADC, 0..1023).
+//
+//  This board's ladder is wired "idle high": with no button pressed the ADC
+//  sits near 1023, and each button pulls the bus DOWN to its own level.
+//  Measured on the real unit (2026-12-05):
+//      idle ~1023 | PREV ~490 | VOL+ ~655 | VOL- ~740 | NEXT ~800
+//  Bands are placed on the midpoints between adjacent measured levels so a
+//  press does not bleed into its neighbour. Anything above IDLE_ABOVE is
+//  treated as "no button", which is what stops the phantom VOL DOWN.
 // ---------------------------------------------------------------------------
 namespace ladder {
 constexpr uint8_t ADC_BITS = 10;  ///< analogReadResolution() setting
 
-constexpr int PREV_MIN  = 200, PREV_MAX  = 400;   ///< "Previous track"
-constexpr int NEXT_MIN  = 450, NEXT_MAX  = 650;   ///< "Next track"
-constexpr int VOLUP_MIN = 700, VOLUP_MAX = 850;   ///< "Volume up"
-constexpr int VOLDN_MIN = 900, VOLDN_MAX = 1024;  ///< "Volume down"
+constexpr int PREV_MIN   = 300, PREV_MAX   = 573;  ///< "Previous track"
+constexpr int VOLUP_MIN  = 574, VOLUP_MAX  = 697;  ///< "Volume up"
+constexpr int VOLDN_MIN  = 698, VOLDN_MAX  = 770;  ///< "Volume down"
+constexpr int NEXT_MIN   = 771, NEXT_MAX   = 815;  ///< "Next track"
+constexpr int SELECT_MIN = 816, SELECT_MAX = 880;  ///< "Mode / select" (opens + selects menu)
 
-constexpr int      IDLE_BELOW   = 150;  ///< Below this = no button pressed
+constexpr int      IDLE_ABOVE   = 900;  ///< At/above this = no button pressed
 constexpr uint32_t DEBOUNCE_MS  = 40;   ///< Stable window before a press registers
+constexpr uint32_t SEEK_STEP_MS = 10000;///< Long-press NEXT/PREV seeks +/- this much
+constexpr uint32_t SEEK_REPEAT_MS = 700;///< While held, repeat the seek step this often
+constexpr uint32_t VOL_REPEAT_MS  = 500;///< While VOL up/down held, repeat the step this often
 }  // namespace ladder
 
 // ---------------------------------------------------------------------------

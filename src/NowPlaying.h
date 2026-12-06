@@ -30,6 +30,16 @@ public:
     bool     playing    = false;  ///< True while audio is advancing
     bool     valid      = false;  ///< True once at least one snapshot was received
 
+    // Extended state mirrored to the portal/app protocol (v1.0.0 device build).
+    bool     favorite      = false; ///< Track is favorited in the app
+    uint8_t  volume        = 100;   ///< App/player volume 0..100
+    bool     shuffle       = false; ///< Shuffle mode
+    uint8_t  repeatMode    = 0;     ///< 0 off, 1 one, 2 all
+    String   nextTitle;             ///< Upcoming track title (optional)
+    long     sleepRemainingS = 0;   ///< Sleep timer seconds remaining (0 = off)
+    uint32_t sleepAtMs       = 0;   ///< millis() when sleepRemainingS was reported
+    String   lyricLine;             ///< Current lyric line pushed by the app ("" = none)
+
     // --- Audio-reactive visualizer bands (pushed by the app's FFT) ---
     static constexpr uint8_t NUM_BANDS = 20;  ///< Must match the app's BANDS
     uint8_t  bands[NUM_BANDS] = {};           ///< Per-column level 0..100
@@ -41,6 +51,14 @@ public:
      */
     bool bandsFresh() const {
         return bandsAtMs != 0 && (millis() - bandsAtMs) < 400;
+    }
+
+    /** @brief Live sleep-timer seconds remaining, interpolated locally. */
+    long currentSleepRemainingS() const {
+        if (sleepRemainingS <= 0) return 0;
+        const long elapsed = static_cast<long>((millis() - sleepAtMs) / 1000UL);
+        const long left = sleepRemainingS - elapsed;
+        return left > 0 ? left : 0;
     }
 
 private:

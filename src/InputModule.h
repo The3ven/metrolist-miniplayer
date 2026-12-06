@@ -23,7 +23,10 @@ enum class ControlEvent {
     PLAY_PAUSE,  ///< Toggle play/pause (encoder switch short press)
     VOL_UP,      ///< Increase volume
     VOL_DOWN,    ///< Decrease volume
-    MODE_TOGGLE  ///< Cycle the LCD display mode (encoder switch long press); handled locally
+    MODE_TOGGLE, ///< Cycle the LCD display mode (encoder switch / MODE hold); handled locally
+    SELECT,      ///< MODE ladder button short press (open menu / select item); handled locally
+    SEEK_FWD,    ///< NEXT held: seek forward by ladder::SEEK_STEP_MS
+    SEEK_BACK    ///< PREV held: seek backward by ladder::SEEK_STEP_MS
 };
 
 /**
@@ -64,14 +67,29 @@ public:
      */
     int lastLadderRaw() const { return _lastLadderRaw; }
 
+    /** @brief Calibration window: min/max/count of raw readings since reset. */
+    int      windowMin()   const { return _winMin; }
+    int      windowMax()   const { return _winMax; }
+    uint32_t windowCount() const { return _winCount; }
+    void resetWindow() { _winMin = 1023; _winMax = 0; _winCount = 0; }
+
 private:
     Handler  _handler = nullptr;
 
     // --- Analog ladder state ---
-    int      _lastLadderRaw    = 0;
+    volatile int      _lastLadderRaw = 0;
+    volatile int      _winMin        = 1023;
+    volatile int      _winMax        = 0;
+    volatile uint32_t _winCount      = 0;
     ControlEvent _ladderStable = ControlEvent::NONE;  ///< Region currently stable
     ControlEvent _ladderFired  = ControlEvent::NONE;  ///< Region already dispatched
     uint32_t _ladderSince      = 0;                   ///< When _ladderStable began
+    bool     _selectDown       = false;  ///< MODE button currently held
+    uint32_t _selectAt         = 0;     ///< When the MODE press started
+    ControlEvent _holdRegion   = ControlEvent::NONE;  ///< NEXT/PREV currently held
+    uint32_t _holdAt           = 0;     ///< When the NEXT/PREV press started
+    uint32_t _holdLastFireAt   = 0;     ///< When the last seek step fired
+    bool     _holdFired        = false;  ///< Long-press seek already dispatched
 
     // --- Encoder state ---
     int      _lastClk = HIGH;

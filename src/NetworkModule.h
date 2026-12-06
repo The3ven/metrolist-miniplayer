@@ -14,6 +14,7 @@
 
 #include <Arduino.h>
 #include <ESPAsyncWebServer.h>
+#include <functional>
 #include "NowPlaying.h"
 #include "InputModule.h"
 
@@ -23,6 +24,9 @@
  */
 class NetworkModule {
 public:
+    using StatusProvider = std::function<String()>;
+    using ActionHandler  = std::function<void(const String& key, const String& value)>;
+
     /**
      * @brief Construct around the shared track state.
      * @param np Reference updated in place whenever the app pushes a snapshot.
@@ -54,12 +58,28 @@ public:
     /** @return The device IP as a string, or "0.0.0.0" if down. */
     String ipString() const;
 
+    /** @brief Register provider for /api/display/status JSON. */
+    void setDisplayStatusProvider(StatusProvider fn) { _displayStatus = fn; }
+
+    /** @brief Register handler for /api/display key/value actions. */
+    void setDisplayActionHandler(ActionHandler fn) { _displayAction = fn; }
+
+    /** @brief Register provider for /api/input JSON (raw control readings). Arg: reset histogram. */
+    void setInputStatusProvider(std::function<String(bool reset)> fn) { _inputStatus = fn; }
+
 private:
     NowPlaying&     _np;
     AsyncWebServer  _server;   ///< HTTP server (portal + REST fallback)
     AsyncWebSocket  _wsApp;    ///< Persistent app <-> ESP channel
     AsyncWebSocket  _wsUi;     ///< Browser portal channel
     volatile int    _appClients = 0;  ///< Live /app client count
+    StatusProvider  _displayStatus = nullptr;
+    ActionHandler   _displayAction = nullptr;
+    std::function<String(bool)> _inputStatus = nullptr;
+    bool            _otaUpdating = false;
+    size_t          _otaWritten = 0;
+    long            _seekTargetMs   = -1;  ///< Position of the last seek step (while held)
+    uint32_t        _seekTargetAtMs = 0;   ///< millis() of the last seek step
 
     /** @brief Wire up all HTTP routes and WebSocket event handlers. */
     void setupRoutes();

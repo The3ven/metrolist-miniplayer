@@ -49,6 +49,9 @@ public:
     bool menuActive() const { return _menuActive; }
     /** @brief Move the cursor, or adjust the value when editing. @param delta +1/-1. */
     void menuNav(int delta);
+    /** @brief Adjust the selected item's value in place (NEXT/PREV, no cursor move).
+     *  @param delta +1/-1. Action items are ignored. */
+    void menuAdjust(int delta);
     /** @brief Enter/confirm edit on the current item, or run an action item. */
     void menuSelect();
     /** @brief Leave edit mode, or close the menu (persisting settings). */
@@ -81,6 +84,12 @@ public:
      */
     void setBacklight(uint8_t duty);
 
+    /** @brief Current display status as JSON (for /api/display/status). */
+    String statusJson() const;
+
+    /** @brief Apply a display action (key: backlight/bright/mode). */
+    void applyAction(const String& key, const String& value);
+
 private:
     static constexpr uint8_t ROWS_    = 4;   ///< Cache size; matches a 4-row panel
     static constexpr uint8_t MAXCOLS_ = 20;  ///< Visualizer column count (panel width)
@@ -90,6 +99,7 @@ private:
     uint32_t   _scrollAtMs   = 0;     ///< Last marquee advance timestamp
     uint16_t   _scrollOffset = 0;     ///< Current marquee offset
     bool       _splash       = true;  ///< True until first now-playing render
+    bool       _backlightOn  = true;  ///< Backlight enabled flag
     String     _cache[ROWS_];         ///< Last text written per row (for diffing)
     float      _danceH[MAXCOLS_] = {};///< Per-column bar heights for DANCING mode
 
@@ -113,6 +123,7 @@ private:
     uint8_t _sensitivity = 1;  ///< 0 Low, 1 Med, 2 High (visualizer gain)
     uint8_t _fall        = 1;  ///< 0 Slow, 1 Med, 2 Fast (bar gravity)
     uint8_t _scroll      = 1;  ///< 0 Slow, 1 Med, 2 Fast (marquee speed)
+    bool    _lyricsOn    = true;  ///< Show the English lyric line on the LCD
 
     void   loadSettings();         ///< Read preferences from NVS (with defaults)
     void   saveSettings();         ///< Persist preferences to NVS
