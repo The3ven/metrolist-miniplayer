@@ -15,6 +15,7 @@
 #include <Arduino.h>
 #include <ESPAsyncWebServer.h>
 #include <functional>
+#include "DeviceConnect.h"
 #include "NowPlaying.h"
 #include "InputModule.h"
 
@@ -55,6 +56,9 @@ public:
     /** @return true while at least one app client holds the /app socket. */
     bool appConnected() const { return _appClients > 0; }
 
+    /** @brief Device Connect peer (pairing, playback mirror, transport commands). */
+    DeviceConnect& deviceConnect() { return _deviceConnect; }
+
     /** @return The device IP as a string, or "0.0.0.0" if down. */
     String ipString() const;
 
@@ -72,6 +76,7 @@ private:
     AsyncWebServer  _server;   ///< HTTP server (portal + REST fallback)
     AsyncWebSocket  _wsApp;    ///< Persistent app <-> ESP channel
     AsyncWebSocket  _wsUi;     ///< Browser portal channel
+    DeviceConnect   _deviceConnect;  ///< Device Connect peer (encrypted protocol)
     volatile int    _appClients = 0;  ///< Live /app client count
     StatusProvider  _displayStatus = nullptr;
     ActionHandler   _displayAction = nullptr;

@@ -3,6 +3,7 @@
  * @brief Implementation of connectivity + the now-playing bridge. See header.
  */
 #include "NetworkModule.h"
+#include <Preferences.h>
 
 #include <WiFi.h>
 #include <WiFiManager.h>
@@ -68,10 +69,18 @@ bool NetworkModule::begin() {
     WiFi.setSleep(false);
     Serial.printf("[net] WiFi connected: %s\n", ipString().c_str());
 
+    // Loads the persisted identity/pair secret and registers /connect.
+    _deviceConnect.begin(_server);
+
     // mDNS so the app can find us at metrolist.local without a hard-coded IP.
     if (MDNS.begin(net::MDNS_HOST)) {
         MDNS.addService("http", "tcp", net::HTTP_PORT);
         MDNS.addServiceTxt("http", "tcp", "app", "metrolist-miniplayer");
+        // Device Connect advertisement: the Metrolist app discovers and pairs with us.
+        MDNS.addService("metrolist-connect", "tcp", net::HTTP_PORT);
+        MDNS.addServiceTxt("metrolist-connect", "tcp", "deviceId", _deviceConnect.deviceId());
+        MDNS.addServiceTxt("metrolist-connect", "tcp", "deviceName", "Metrolist Mini Display");
+        MDNS.addServiceTxt("metrolist-connect", "tcp", "deviceType", "unknown");
         Serial.printf("[net] mDNS: http://%s.local\n", net::MDNS_HOST);
     }
 
@@ -90,6 +99,68 @@ void NetworkModule::loop() {
     // AsyncWebSocket needs periodic cleanup of disconnected clients.
     _wsApp.cleanupClients();
     _wsUi.cleanupClients();
+    _deviceConnect.loop();
+
+    // Mirror the encrypted Device Connect session into the shared display model.
+    const bool dcConnected = _deviceConnect.connected();
+    const String dcSas = _deviceConnect.sas();
+    const String dcTitle = _deviceConnect.songTitle();
+
+    if (!dcSas.isEmpty() && !dcConnected) {
+        // Pairing in progress: show the code the user must compare.
+        static String shownSas;
+        if (shownSas != dcSas) {
+            shownSas = dcSas;
+            _np.title = String("Pair code: ") + dcSas;
+            _np.artist = "Approve in Metrolist";
+            _np.album = "";
+            _np.durationMs = 0;
+            _np.valid = true;
+            _np.stampPosition(0, false);
+        }
+    } else if (dcConnected && !dcTitle.isEmpty()) {
+        static String lastTitle;
+        static long lastPos = -1;
+        static bool lastPlaying = false;
+        if (lastTitle != dcTitle) {
+            lastTitle = dcTitle;
+            _np.title = dcTitle;
+            _np.artist = _deviceConnect.artistName();
+            _np.album = _deviceConnect.queueTitle();
+            _np.valid = true;
+            _np.durationMs = _deviceConnect.durationMs();
+        }
+        _np.durationMs = _deviceConnect.durationMs();
+        if (_deviceConnect.positionMs() != lastPos || _deviceConnect.playing() != lastPlaying) {
+            lastPos = _deviceConnect.positionMs();
+            lastPlaying = _deviceConnect.playing();
+            _np.stampPosition(lastPos, lastPlaying);
+        }
+    } else if (dcConnected) {
+        // Connected but no song yet.
+        static bool showedConnected = false;
+        if (!showedConnected) {
+            showedConnected = true;
+            _np.title = String("Connected to ") + _deviceConnect.peerName();
+            _np.artist = "Play a song in Metrolist";
+            _np.album = "";
+            _np.durationMs = 0;
+            _np.valid = true;
+            _np.stampPosition(0, false);
+        }
+    } else if (!_np.valid || _np.title.isEmpty()) {
+        // Not connected and no legacy track: show a hint.
+        static uint32_t lastHint = 0;
+        if (millis() - lastHint > 2000) {
+            lastHint = millis();
+            _np.title = "Metrolist Mini Display";
+            _np.artist = "Pair in Metrolist app";
+            _np.album = _deviceConnect.deviceId();
+            _np.durationMs = 0;
+            _np.valid = true;
+            _np.stampPosition(0, false);
+        }
+    }
 }
 
 void NetworkModule::resetWiFi() {
@@ -170,6 +241,31 @@ void NetworkModule::setupRoutes() {
         String snap;
         serializeSnapshot(snap);
         req->send(200, "application/json", snap);
+    });
+
+    // Debug view of the Device Connect session state.
+    _server.on("/dcstate", [this](AsyncWebServerRequest* req) {
+        JsonDocument doc;
+        _deviceConnect.addStateJson(doc);
+        {
+            Preferences prefs;
+            prefs.begin("deviceconnect", true);
+            doc["nvsPeer"] = prefs.getString("pairPeer", "");
+            String secret = prefs.getString("pairSecret", "");
+            doc["nvsSecretLen"] = secret.length();
+            doc["nvsSecretHead"] = secret.substring(0, 8);
+            prefs.end();
+        }
+        String out;
+        serializeJson(doc, out);
+        req->send(200, "application/json", out);
+    });
+    _server.on("/dclog", [this](AsyncWebServerRequest* req) {
+        req->send(200, "text/plain", _deviceConnect.logText());
+    });
+    _server.on("/dcreset", [this](AsyncWebServerRequest* req) {
+        _deviceConnect.forgetPair();
+        req->send(200, "application/json", "{\"ok\":true}");
     });
 
     // REST control fallback: /cmd?a=next|prev|playpause|volup|voldn
@@ -388,6 +484,23 @@ void NetworkModule::handleUiCommand(uint8_t* data, size_t len) {
 }
 
 void NetworkModule::sendControl(ControlEvent e) {
+    // Prefer the encrypted Device Connect link when it is up.
+    if (_deviceConnect.connected()) {
+        switch (e) {
+            case ControlEvent::NEXT: _deviceConnect.sendCommand("NEXT"); break;
+            case ControlEvent::PREV: _deviceConnect.sendCommand("PREVIOUS"); break;
+            case ControlEvent::PLAY_PAUSE: _deviceConnect.sendCommand(_np.playing ? "PAUSE" : "PLAY"); break;
+            case ControlEvent::VOL_UP: _deviceConnect.sendVolume(min(1.0f, _deviceConnect.volume() + 0.1f)); break;
+            case ControlEvent::VOL_DOWN: _deviceConnect.sendVolume(max(0.0f, _deviceConnect.volume() - 0.1f)); break;
+            case ControlEvent::SEEK_FWD: _deviceConnect.sendSeek(_np.currentPositionMs() + ladder::SEEK_STEP_MS); break;
+            case ControlEvent::SEEK_BACK: {
+                const long target = _np.currentPositionMs() - static_cast<long>(ladder::SEEK_STEP_MS);
+                _deviceConnect.sendSeek(target > 0 ? target : 0);
+                break;
+            }
+            default: break;
+        }
+    }
     // Seek is relative: turn the hold into an absolute position the app accepts.
     // Repeated steps while the button is held compound off the previous target so
     // the song keeps scrubbing even before the app's position snapshot arrives.
