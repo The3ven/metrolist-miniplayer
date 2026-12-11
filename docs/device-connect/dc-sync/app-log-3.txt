@@ -1,0 +1,30 @@
+12-07 22:47:46.825 28989 29012 I DeviceConnect: [out-1] outgoing session started; sending HELLO commitment.
+12-07 22:47:46.834 28989 29012 D DeviceConnect: [out-1] → hello_commit (cleartext)
+12-07 22:47:46.953 28989 29043 D DeviceConnect: [out-1] ← hello_commit
+12-07 22:47:46.960 28989 29043 D DeviceConnect: [out-1] → hello (cleartext)
+12-07 22:47:47.033 28989 29014 D DeviceConnect: [out-1] ← hello
+12-07 22:47:47.048 28989 29014 I DeviceConnect: [out-1] HELLO received; v2 directional session keys derived.
+12-07 22:47:47.058 28989 29014 D DeviceConnect: [out-1] → identity (enc, seq=1)
+12-07 22:47:47.252 28989 29043 D DeviceConnect: [out-1] ← identity (enc, seq=1)
+12-07 22:47:47.266 28989 29043 D DeviceConnect: [out-1] → pair_proof (enc, seq=2)
+12-07 22:47:47.272 28989 29043 D DeviceConnect: [out-1] ← pair_proof (enc, seq=2)
+12-07 22:47:47.286 28989 29043 D DeviceConnect: [out-1] → device_info (enc, seq=3)
+12-07 22:47:47.287 28989 29043 I DeviceConnect: [out-1] paired reconnect accepted for Metrolist Mini Display.
+12-07 22:47:47.306 28989 29043 D DeviceConnect: [out-1] ← device_info (enc, seq=3)
+12-07 22:53:00.745 28989 29043 D DeviceConnect: [out-1] → bye (enc, seq=259)
+12-07 22:53:00.975 28989 29063 I DeviceConnect: [out-1] session closed.
+12-07 22:53:07.108 28989 28989 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 22:53:10.522 28989 29048 D DeviceConnect: Auto-connecting to paired device Metrolist Mini Display.
+12-07 22:53:12.013 28989 29015 I DeviceConnect: [out-2] outgoing session started; sending HELLO commitment.
+12-07 22:53:12.017 28989 29015 D DeviceConnect: [out-2] → hello_commit (cleartext)
+12-07 22:53:12.389 28989 29042 D DeviceConnect: [out-2] ← hello_commit
+12-07 22:53:12.391 28989 29042 D DeviceConnect: [out-2] → hello (cleartext)
+12-07 22:53:13.567 28989 29015 D DeviceConnect: [out-2] ← hello
+12-07 22:53:13.582 28989 29015 I DeviceConnect: [out-2] HELLO received; v2 directional session keys derived.
+12-07 22:53:13.588 28989 29015 D DeviceConnect: [out-2] → identity (enc, seq=1)
+12-07 22:53:14.240 28989 29076 D DeviceConnect: [out-2] ← identity (enc, seq=1)
+12-07 22:53:14.248 28989 29076 D DeviceConnect: [out-2] → pair_proof (enc, seq=2)
+12-07 22:53:14.252 28989 29076 D DeviceConnect: [out-2] ← pair_proof (enc, seq=2)
+12-07 22:53:14.262 28989 29076 D DeviceConnect: [out-2] → device_info (enc, seq=3)
+12-07 22:53:14.263 28989 29076 I DeviceConnect: [out-2] paired reconnect accepted for Metrolist Mini Display.
+12-07 22:53:14.371 28989 29064 D DeviceConnect: [out-2] ← device_info (enc, seq=3)

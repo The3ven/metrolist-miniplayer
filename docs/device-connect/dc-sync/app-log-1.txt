@@ -1,0 +1,14 @@
+12-07 22:27:57.153 20101 20641 I DeviceConnect: Connecting to 192.168.1.186 (192.168.1.186:80)…
+12-07 22:27:57.486 20101 20156 I DeviceConnect: [out-5] outgoing session started; sending HELLO commitment.
+12-07 22:27:57.489 20101 20156 D DeviceConnect: [out-5] → hello_commit (cleartext)
+12-07 22:27:57.491 20101 20156 I DeviceConnect: Outgoing connection to 192.168.1.186 (192.168.1.186:80) opened.
+12-07 22:27:57.644 20101 20156 D DeviceConnect: [out-5] ← hello_commit
+12-07 22:27:57.648 20101 20156 D DeviceConnect: [out-5] → hello (cleartext)
+12-07 22:27:57.706 20101 26122 D DeviceConnect: [out-5] ← hello
+12-07 22:27:57.726 20101 26122 I DeviceConnect: [out-5] HELLO received; v2 directional session keys derived.
+12-07 22:27:57.731 20101 26122 D DeviceConnect: [out-5] → identity (enc, seq=1)
+12-07 22:27:57.892 20101 26316 D DeviceConnect: [out-5] ← identity (enc, seq=1)
+12-07 22:27:57.904 20101 26316 D DeviceConnect: [out-5] → pair_request (enc, seq=2)
+12-07 22:28:02.650 20101 20641 W DeviceConnect: [out-5] protocol violation: ping before pairing completed.
+12-07 22:28:02.653 20101 20641 I DeviceConnect: [out-5] channel closed: StandaloneCoroutine was cancelled
+12-07 22:28:02.655 20101 20641 I DeviceConnect: [out-5] session closed.

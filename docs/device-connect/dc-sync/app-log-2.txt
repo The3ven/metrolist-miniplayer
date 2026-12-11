@@ -1,0 +1,4 @@
+12-07 22:37:01.456 20101 26892 W DeviceConnect: [out-6] pairing approval timed out.
+12-07 22:38:04.730 20101 24926 D DeviceConnect: [out-7] → pair_request (enc, seq=2)
+12-07 22:38:04.762 20101 26344 D DeviceConnect: [out-7] ← pair_approve (enc, seq=2)
+12-07 22:38:04.764 20101 26344 D DeviceConnect: [out-7] peer pairing approval verified.

@@ -1,0 +1,430 @@
+--------- beginning of system
+--------- beginning of main
+12-07 22:37:01.456 20101 26892 W DeviceConnect: [out-6] pairing approval timed out.
+12-07 22:38:04.198 20101 24926 I DeviceConnect: Connecting to 192.168.1.186 (192.168.1.186:80)…
+12-07 22:38:04.332 20101 20920 I DeviceConnect: [out-7] outgoing session started; sending HELLO commitment.
+12-07 22:38:04.334 20101 20920 D DeviceConnect: [out-7] → hello_commit (cleartext)
+12-07 22:38:04.335 20101 20920 I DeviceConnect: Outgoing connection to 192.168.1.186 (192.168.1.186:80) opened.
+12-07 22:38:04.518 20101 26344 D DeviceConnect: [out-7] ← hello_commit
+12-07 22:38:04.521 20101 26344 D DeviceConnect: [out-7] → hello (cleartext)
+12-07 22:38:04.567 20101 27477 D DeviceConnect: [out-7] ← hello
+12-07 22:38:04.580 20101 27477 I DeviceConnect: [out-7] HELLO received; v2 directional session keys derived.
+12-07 22:38:04.584 20101 27477 D DeviceConnect: [out-7] → identity (enc, seq=1)
+12-07 22:38:04.724 20101 24926 D DeviceConnect: [out-7] ← identity (enc, seq=1)
+12-07 22:38:04.730 20101 24926 D DeviceConnect: [out-7] → pair_request (enc, seq=2)
+12-07 22:38:04.762 20101 26344 D DeviceConnect: [out-7] ← pair_approve (enc, seq=2)
+12-07 22:38:04.764 20101 26344 D DeviceConnect: [out-7] peer pairing approval verified.
+12-07 22:38:24.768 20101 26344 I DeviceConnect: [out-7] session closed.
+12-07 22:40:59.715 27871 27899 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 22:40:59.842 27871 27899 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-6d159626 port=46255 type=_metrolist-connect._tcp.
+12-07 22:40:59.843 27871 27899 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 22:40:59.844 27871 27899 I DeviceConnect: Service discovery started.
+12-07 22:40:59.846 27871 27899 I DeviceConnect: DeviceConnect enabled on port 46255 (id=dK-AImbUB_w2).
+12-07 22:40:59.851 27871 27939 D DeviceConnect: mDNS discovery started.
+12-07 22:40:59.852 27871 27939 D DeviceConnect: mDNS found metrolist-2
+12-07 22:40:59.861 27871 27939 D DeviceConnect: mDNS resolved metrolist-2 -> 192.168.1.186:80
+12-07 22:40:59.866 27871 27926 I DeviceConnect: Discovered Metrolist Mini Display @ 192.168.1.186:80
+12-07 22:41:00.671 27871 27939 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-6d159626
+12-07 22:41:00.922 27871 27939 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-6d159626
+12-07 22:42:30.058 27871 27978 I DeviceConnect: Connecting to Metrolist Mini Display (192.168.1.186:80)…
+12-07 22:42:31.278 27871 27926 I DeviceConnect: [out-1] outgoing session started; sending HELLO commitment.
+12-07 22:42:31.292 27871 27926 D DeviceConnect: [out-1] → hello_commit (cleartext)
+12-07 22:42:31.294 27871 27926 I DeviceConnect: Outgoing connection to Metrolist Mini Display (192.168.1.186:80) opened.
+12-07 22:42:31.351 27871 28160 D DeviceConnect: [out-1] ← hello_commit
+12-07 22:42:31.359 27871 28160 D DeviceConnect: [out-1] → hello (cleartext)
+12-07 22:42:31.394 27871 27926 D DeviceConnect: [out-1] ← hello
+12-07 22:42:31.411 27871 27926 I DeviceConnect: [out-1] HELLO received; v2 directional session keys derived.
+12-07 22:42:31.421 27871 27926 D DeviceConnect: [out-1] → identity (enc, seq=1)
+12-07 22:42:31.563 27871 27925 D DeviceConnect: [out-1] ← identity (enc, seq=1)
+12-07 22:42:31.576 27871 27925 D DeviceConnect: [out-1] → pair_request (enc, seq=2)
+12-07 22:42:31.767 27871 27925 D DeviceConnect: [out-1] ← pair_approve (enc, seq=2)
+12-07 22:42:31.771 27871 27925 D DeviceConnect: [out-1] peer pairing approval verified.
+12-07 22:42:58.332 27871 27926 D DeviceConnect: [out-1] → pair_approve (enc, seq=3)
+12-07 22:42:58.359 27871 27929 D DeviceConnect: [out-1] ← pair_commit (enc, seq=3)
+12-07 22:42:58.378 27871 27926 D DeviceConnect: [out-1] → pair_commit (enc, seq=4)
+12-07 22:42:58.390 27871 27926 D DeviceConnect: [out-1] → device_info (enc, seq=5)
+12-07 22:42:58.391 27871 27926 I DeviceConnect: [out-1] pairing approved and saved for Metrolist Mini Display.
+12-07 22:42:58.399 27871 27929 D DeviceConnect: [out-1] ← device_info (enc, seq=4)
+12-07 22:47:46.062 28989 29049 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 22:47:46.196 28989 29049 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-33157208 port=35477 type=_metrolist-connect._tcp.
+12-07 22:47:46.198 28989 29049 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 22:47:46.200 28989 29049 I DeviceConnect: Service discovery started.
+12-07 22:47:46.202 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 22:47:46.202 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 22:47:46.205 28989 29049 I DeviceConnect: DeviceConnect enabled on port 35477 (id=dK-AImbUB_w2).
+12-07 22:47:46.552 28989 29058 D DeviceConnect: mDNS resolved metrolist-2 -> 192.168.1.186:80
+12-07 22:47:46.557 28989 29014 I DeviceConnect: Discovered Metrolist Mini Display @ 192.168.1.186:80
+12-07 22:47:46.560 28989 29049 D DeviceConnect: Auto-connecting to paired device Metrolist Mini Display.
+12-07 22:47:46.582 28989 29049 D DeviceConnect: Connecting to Metrolist Mini Display (192.168.1.186:80)…
+12-07 22:47:46.825 28989 29012 I DeviceConnect: [out-1] outgoing session started; sending HELLO commitment.
+12-07 22:47:46.834 28989 29012 D DeviceConnect: [out-1] → hello_commit (cleartext)
+12-07 22:47:46.836 28989 29012 I DeviceConnect: Outgoing connection to Metrolist Mini Display (192.168.1.186:80) opened.
+12-07 22:47:46.890 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-33157208
+12-07 22:47:46.953 28989 29043 D DeviceConnect: [out-1] ← hello_commit
+12-07 22:47:46.960 28989 29043 D DeviceConnect: [out-1] → hello (cleartext)
+12-07 22:47:47.033 28989 29014 D DeviceConnect: [out-1] ← hello
+12-07 22:47:47.048 28989 29014 I DeviceConnect: [out-1] HELLO received; v2 directional session keys derived.
+12-07 22:47:47.058 28989 29014 D DeviceConnect: [out-1] → identity (enc, seq=1)
+12-07 22:47:47.140 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-33157208
+12-07 22:47:47.252 28989 29043 D DeviceConnect: [out-1] ← identity (enc, seq=1)
+12-07 22:47:47.266 28989 29043 D DeviceConnect: [out-1] → pair_proof (enc, seq=2)
+12-07 22:47:47.272 28989 29043 D DeviceConnect: [out-1] ← pair_proof (enc, seq=2)
+12-07 22:47:47.286 28989 29043 D DeviceConnect: [out-1] → device_info (enc, seq=3)
+12-07 22:47:47.287 28989 29043 I DeviceConnect: [out-1] paired reconnect accepted for Metrolist Mini Display.
+12-07 22:47:47.306 28989 29043 D DeviceConnect: [out-1] ← device_info (enc, seq=3)
+12-07 22:53:00.725 28989 29048 I DeviceConnect: mDNS discovery stopping.
+12-07 22:53:00.730 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 22:53:00.738 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 22:53:00.745 28989 29043 D DeviceConnect: [out-1] → bye (enc, seq=259)
+12-07 22:53:00.975 28989 29063 I DeviceConnect: [out-1] session closed.
+12-07 22:53:00.988 28989 29043 I DeviceConnect: DeviceConnect disabled.
+12-07 22:53:07.108 28989 28989 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 22:53:07.144 28989 28989 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-b6a2d095 port=38699 type=_metrolist-connect._tcp.
+12-07 22:53:07.145 28989 28989 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 22:53:07.146 28989 28989 I DeviceConnect: Service discovery started.
+12-07 22:53:07.147 28989 28989 I DeviceConnect: DeviceConnect enabled on port 38699 (id=dK-AImbUB_w2).
+12-07 22:53:07.152 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 22:53:07.864 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-b6a2d095
+12-07 22:53:08.118 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-b6a2d095
+12-07 22:53:10.501 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 22:53:10.515 28989 29058 D DeviceConnect: mDNS resolved metrolist-2 -> 192.168.1.186:80
+12-07 22:53:10.519 28989 29014 I DeviceConnect: Discovered Metrolist Mini Display @ 192.168.1.186:80
+12-07 22:53:10.522 28989 29048 D DeviceConnect: Auto-connecting to paired device Metrolist Mini Display.
+12-07 22:53:10.536 28989 29590 D DeviceConnect: Connecting to Metrolist Mini Display (192.168.1.186:80)…
+12-07 22:53:12.013 28989 29015 I DeviceConnect: [out-2] outgoing session started; sending HELLO commitment.
+12-07 22:53:12.017 28989 29015 D DeviceConnect: [out-2] → hello_commit (cleartext)
+12-07 22:53:12.018 28989 29015 I DeviceConnect: Outgoing connection to Metrolist Mini Display (192.168.1.186:80) opened.
+12-07 22:53:12.389 28989 29042 D DeviceConnect: [out-2] ← hello_commit
+12-07 22:53:12.391 28989 29042 D DeviceConnect: [out-2] → hello (cleartext)
+12-07 22:53:13.567 28989 29015 D DeviceConnect: [out-2] ← hello
+12-07 22:53:13.582 28989 29015 I DeviceConnect: [out-2] HELLO received; v2 directional session keys derived.
+12-07 22:53:13.588 28989 29015 D DeviceConnect: [out-2] → identity (enc, seq=1)
+12-07 22:53:14.240 28989 29076 D DeviceConnect: [out-2] ← identity (enc, seq=1)
+12-07 22:53:14.248 28989 29076 D DeviceConnect: [out-2] → pair_proof (enc, seq=2)
+12-07 22:53:14.252 28989 29076 D DeviceConnect: [out-2] ← pair_proof (enc, seq=2)
+12-07 22:53:14.262 28989 29076 D DeviceConnect: [out-2] → device_info (enc, seq=3)
+12-07 22:53:14.263 28989 29076 I DeviceConnect: [out-2] paired reconnect accepted for Metrolist Mini Display.
+12-07 22:53:14.371 28989 29064 D DeviceConnect: [out-2] ← device_info (enc, seq=3)
+12-07 22:54:44.620 28989 29063 I DeviceConnect: [out-2] channel closed: Channel was cancelled
+12-07 22:54:44.622 28989 29063 I DeviceConnect: [out-2] session closed.
+12-07 22:54:45.883 28989 29042 D DeviceConnect: Auto-connecting to paired device Metrolist Mini Display.
+12-07 22:54:45.889 28989 29043 D DeviceConnect: Connecting to Metrolist Mini Display (192.168.1.186:80)…
+12-07 22:54:46.155 28989 29043 I DeviceConnect: [out-3] outgoing session started; sending HELLO commitment.
+12-07 22:54:46.158 28989 29043 D DeviceConnect: [out-3] → hello_commit (cleartext)
+12-07 22:54:46.159 28989 29043 I DeviceConnect: Outgoing connection to Metrolist Mini Display (192.168.1.186:80) opened.
+12-07 22:54:46.293 28989 29076 D DeviceConnect: [out-3] ← hello_commit
+12-07 22:54:46.295 28989 29076 D DeviceConnect: [out-3] → hello (cleartext)
+12-07 22:54:46.336 28989 29043 D DeviceConnect: [out-3] ← hello
+12-07 22:54:46.345 28989 29043 I DeviceConnect: [out-3] HELLO received; v2 directional session keys derived.
+12-07 22:54:46.350 28989 29043 D DeviceConnect: [out-3] → identity (enc, seq=1)
+12-07 22:54:46.527 28989 29063 D DeviceConnect: [out-3] ← identity (enc, seq=1)
+12-07 22:54:46.535 28989 29063 D DeviceConnect: [out-3] → pair_proof (enc, seq=2)
+12-07 22:54:46.538 28989 29063 D DeviceConnect: [out-3] ← pair_proof (enc, seq=2)
+12-07 22:54:46.545 28989 29063 D DeviceConnect: [out-3] → device_info (enc, seq=3)
+12-07 22:54:46.546 28989 29063 I DeviceConnect: [out-3] paired reconnect accepted for Metrolist Mini Display.
+12-07 22:54:46.615 28989 29678 D DeviceConnect: [out-3] ← device_info (enc, seq=3)
+12-07 22:54:55.661 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 22:54:55.663 28989 29012 I DeviceConnect: Lost Metrolist Mini Display
+12-07 22:55:09.590 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 22:55:09.598 28989 29058 D DeviceConnect: mDNS resolved metrolist-2 -> 192.168.1.186:80
+12-07 22:55:09.600 28989 29076 I DeviceConnect: Discovered Metrolist Mini Display @ 192.168.1.186:80
+12-07 23:00:08.565 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:00:08.565 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:00:08.567 28989 30194 I DeviceConnect: Lost Metrolist Mini Display
+12-07 23:00:08.703 28989 29058 D DeviceConnect: mDNS found ESP32-mock-esp32-display-001
+12-07 23:00:08.920 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:00:08.926 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:00:08.928 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:00:09.820 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:00:09.825 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-b6a2d095: ALREADY_ACTIVE
+12-07 23:00:09.826 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:00:18.719 28989 29058 D DeviceConnect: mDNS lost ESP32-mock-esp32-display-001
+12-07 23:00:18.720 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:00:18.720 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:00:19.178 28989 29058 D DeviceConnect: mDNS found ESP32-mock-esp32-display-001
+12-07 23:00:19.181 28989 29058 W DeviceConnect: mDNS resolve failed for ESP32-mock-esp32-display-001: ALREADY_ACTIVE
+12-07 23:00:19.181 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:00:19.225 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:00:19.229 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:00:19.231 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:00:19.972 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:00:19.976 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-b6a2d095: ALREADY_ACTIVE
+12-07 23:00:19.976 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:00:29.693 28989 29058 D DeviceConnect: mDNS lost ESP32-mock-esp32-display-001
+12-07 23:04:51.043 28989 29042 W DeviceConnect: [out-3] heartbeat timed out; closing stale connection.
+12-07 23:04:51.046 28989 30193 I DeviceConnect: [out-3] channel closed: StandaloneCoroutine was cancelled
+12-07 23:04:51.048 28989 30193 I DeviceConnect: [out-3] session closed.
+12-07 23:05:21.985 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:05:26.242 28989 30511 I DeviceConnect: Retrying service discovery after a failure or a missing paired device.
+12-07 23:05:26.243 28989 30370 I DeviceConnect: mDNS discovery stopping.
+12-07 23:05:26.247 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:05:26.250 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:05:26.253 28989 30194 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-4222d45b port=38699 type=_metrolist-connect._tcp.
+12-07 23:05:26.254 28989 30194 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:05:26.255 28989 30194 I DeviceConnect: Service discovery started.
+12-07 23:05:26.260 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:05:26.260 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:05:26.263 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-b6a2d095: ALREADY_ACTIVE
+12-07 23:05:26.263 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:05:27.016 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-4222d45b
+12-07 23:05:27.413 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-b6a2d095
+12-07 23:05:27.414 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:05:27.414 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-4222d45b
+12-07 23:05:27.416 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:05:27.417 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:05:27.419 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-4222d45b: ALREADY_ACTIVE
+12-07 23:05:27.420 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:05:44.453 28989 29042 I DeviceConnect: [in-4] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:05:44.458 28989 29042 I DeviceConnect: [in-4] incoming session started; sending HELLO commitment.
+12-07 23:05:44.460 28989 29042 D DeviceConnect: [in-4] → hello_commit (cleartext)
+12-07 23:05:44.722 28989 30370 D DeviceConnect: [in-4] ← hello_commit
+12-07 23:05:44.725 28989 30370 D DeviceConnect: [in-4] → hello (cleartext)
+12-07 23:05:44.753 28989 29887 I DeviceConnect: [in-4] session closed.
+12-07 23:05:50.680 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:05:54.460 28989 29833 W DeviceConnect: [in-4] handshake timed out.
+12-07 23:06:06.619 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:06:06.623 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:06:06.624 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:06:26.546 28989 30191 I DeviceConnect: Retrying service discovery after a failure or a missing paired device.
+12-07 23:06:26.548 28989 30191 I DeviceConnect: mDNS discovery stopping.
+12-07 23:06:26.554 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:06:26.556 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:06:26.559 28989 30191 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-288e98f0 port=38699 type=_metrolist-connect._tcp.
+12-07 23:06:26.560 28989 30191 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:06:26.561 28989 30191 I DeviceConnect: Service discovery started.
+12-07 23:06:26.570 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:06:26.570 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-4222d45b
+12-07 23:06:26.580 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-4222d45b: ALREADY_ACTIVE
+12-07 23:06:26.581 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:06:27.318 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-288e98f0
+12-07 23:06:27.718 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-4222d45b
+12-07 23:06:27.719 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:06:27.720 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-288e98f0
+12-07 23:06:27.722 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:06:27.723 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:06:27.725 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-288e98f0: ALREADY_ACTIVE
+12-07 23:06:27.726 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:06:38.591 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:06:39.821 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:06:39.827 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:06:39.828 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:06:45.814 28989 30512 I DeviceConnect: [in-5] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:06:45.818 28989 30512 I DeviceConnect: [in-5] incoming session started; sending HELLO commitment.
+12-07 23:06:45.821 28989 30512 D DeviceConnect: [in-5] → hello_commit (cleartext)
+12-07 23:06:45.979 28989 30193 D DeviceConnect: [in-5] ← hello_commit
+12-07 23:06:45.982 28989 30193 I DeviceConnect: [in-5] channel closed: Channel was cancelled
+12-07 23:06:45.985 28989 30193 I DeviceConnect: [in-5] session closed.
+12-07 23:06:55.822 28989 30513 W DeviceConnect: [in-5] handshake timed out.
+12-07 23:06:56.479 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:07:06.922 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:07:06.925 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:07:06.926 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:07:21.699 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:07:35.707 28989 29887 I DeviceConnect: [in-6] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:07:35.712 28989 29887 I DeviceConnect: [in-6] incoming session started; sending HELLO commitment.
+12-07 23:07:35.714 28989 29887 D DeviceConnect: [in-6] → hello_commit (cleartext)
+12-07 23:07:35.878 28989 30370 D DeviceConnect: [in-6] ← hello_commit
+12-07 23:07:35.882 28989 30370 D DeviceConnect: [in-6] → hello (cleartext)
+12-07 23:07:35.932 28989 29064 I DeviceConnect: [in-6] session closed.
+12-07 23:07:45.716 28989 30514 W DeviceConnect: [in-6] handshake timed out.
+12-07 23:08:25.898 28989 29833 I DeviceConnect: [in-7] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:08:25.907 28989 29833 I DeviceConnect: [in-7] incoming session started; sending HELLO commitment.
+12-07 23:08:25.910 28989 29833 D DeviceConnect: [in-7] → hello_commit (cleartext)
+12-07 23:08:26.048 28989 30514 D DeviceConnect: [in-7] ← hello_commit
+12-07 23:08:26.052 28989 30514 I DeviceConnect: [in-7] channel closed: Channel was cancelled
+12-07 23:08:26.054 28989 30514 I DeviceConnect: [in-7] session closed.
+12-07 23:08:27.327 28989 30514 I DeviceConnect: Retrying service discovery after a failure or a missing paired device.
+12-07 23:08:27.329 28989 30194 I DeviceConnect: mDNS discovery stopping.
+12-07 23:08:27.338 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:08:27.342 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:08:27.348 28989 30194 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-87010f94 port=38699 type=_metrolist-connect._tcp.
+12-07 23:08:27.351 28989 30194 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:08:27.353 28989 30194 I DeviceConnect: Service discovery started.
+12-07 23:08:27.361 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:08:27.362 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-288e98f0
+12-07 23:08:27.368 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-288e98f0: ALREADY_ACTIVE
+12-07 23:08:27.369 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:08:28.097 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-87010f94
+12-07 23:08:28.494 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-288e98f0
+12-07 23:08:28.495 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:08:28.496 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-87010f94
+12-07 23:08:28.498 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:08:28.499 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:08:28.501 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-87010f94: ALREADY_ACTIVE
+12-07 23:08:28.502 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:08:35.910 28989 30014 W DeviceConnect: [in-7] handshake timed out.
+12-07 23:09:00.815 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:09:07.633 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:09:07.636 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:09:07.636 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:09:15.765 28989 30514 I DeviceConnect: [in-8] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:09:15.769 28989 30514 I DeviceConnect: [in-8] incoming session started; sending HELLO commitment.
+12-07 23:09:15.771 28989 30514 D DeviceConnect: [in-8] → hello_commit (cleartext)
+12-07 23:09:15.931 28989 30514 D DeviceConnect: [in-8] ← hello_commit
+12-07 23:09:15.933 28989 30514 D DeviceConnect: [in-8] → hello (cleartext)
+12-07 23:09:15.942 28989 29887 I DeviceConnect: [in-8] session closed.
+12-07 23:09:21.904 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:09:25.773 28989 30194 W DeviceConnect: [in-8] handshake timed out.
+12-07 23:10:06.133 28989 31008 I DeviceConnect: [in-9] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:10:06.137 28989 31008 I DeviceConnect: [in-9] incoming session started; sending HELLO commitment.
+12-07 23:10:06.140 28989 31008 D DeviceConnect: [in-9] → hello_commit (cleartext)
+12-07 23:10:06.313 28989 29064 D DeviceConnect: [in-9] ← hello_commit
+12-07 23:10:06.314 28989 29064 D DeviceConnect: [in-9] → hello (cleartext)
+12-07 23:10:06.347 28989 30370 I DeviceConnect: [in-9] session closed.
+12-07 23:10:16.140 28989 29064 W DeviceConnect: [in-9] handshake timed out.
+12-07 23:10:28.830 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:10:28.835 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:10:28.838 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:10:49.341 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:10:56.169 28989 29833 I DeviceConnect: [in-10] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:10:56.173 28989 29833 I DeviceConnect: [in-10] incoming session started; sending HELLO commitment.
+12-07 23:10:56.176 28989 29833 D DeviceConnect: [in-10] → hello_commit (cleartext)
+12-07 23:10:56.320 28989 30193 D DeviceConnect: [in-10] ← hello_commit
+12-07 23:10:56.322 28989 30193 D DeviceConnect: [in-10] → hello (cleartext)
+12-07 23:10:56.324 28989 30193 I DeviceConnect: [in-10] session closed.
+12-07 23:11:06.177 28989 29064 W DeviceConnect: [in-10] handshake timed out.
+12-07 23:11:46.072 28989 29064 I DeviceConnect: [in-11] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:11:46.077 28989 29064 I DeviceConnect: [in-11] incoming session started; sending HELLO commitment.
+12-07 23:11:46.079 28989 29064 D DeviceConnect: [in-11] → hello_commit (cleartext)
+12-07 23:11:46.224 28989 31092 D DeviceConnect: [in-11] ← hello_commit
+12-07 23:11:46.225 28989 31092 D DeviceConnect: [in-11] → hello (cleartext)
+12-07 23:11:46.227 28989 31092 I DeviceConnect: [in-11] session closed.
+12-07 23:11:56.082 28989 30370 W DeviceConnect: [in-11] handshake timed out.
+12-07 23:12:28.680 28989 30513 I DeviceConnect: Retrying service discovery after a failure or a missing paired device.
+12-07 23:12:28.681 28989 31090 I DeviceConnect: mDNS discovery stopping.
+12-07 23:12:28.686 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:12:28.687 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:12:28.692 28989 31090 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-1712f71f port=38699 type=_metrolist-connect._tcp.
+12-07 23:12:28.693 28989 31090 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:12:28.694 28989 31090 I DeviceConnect: Service discovery started.
+12-07 23:12:28.700 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:12:28.700 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-87010f94
+12-07 23:12:28.703 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-87010f94: ALREADY_ACTIVE
+12-07 23:12:28.704 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:12:29.435 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-1712f71f
+12-07 23:12:29.833 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-87010f94
+12-07 23:12:29.834 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:12:29.835 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-1712f71f
+12-07 23:12:29.836 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:12:29.837 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:12:29.840 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-1712f71f: ALREADY_ACTIVE
+12-07 23:12:29.841 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:12:39.849 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:12:41.922 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:12:41.925 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:12:41.926 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:12:47.299 28989 29064 I DeviceConnect: [in-12] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:12:47.308 28989 29064 I DeviceConnect: [in-12] incoming session started; sending HELLO commitment.
+12-07 23:12:47.311 28989 29064 D DeviceConnect: [in-12] → hello_commit (cleartext)
+12-07 23:12:47.452 28989 31091 D DeviceConnect: [in-12] ← hello_commit
+12-07 23:12:47.454 28989 31091 D DeviceConnect: [in-12] → hello (cleartext)
+12-07 23:12:47.457 28989 31091 I DeviceConnect: [in-12] session closed.
+12-07 23:12:52.673 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:12:57.311 28989 30370 W DeviceConnect: [in-12] handshake timed out.
+12-07 23:13:09.152 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:13:09.157 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:13:09.158 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:13:30.936 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:13:37.417 28989 31091 I DeviceConnect: [in-13] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:13:37.423 28989 31091 I DeviceConnect: [in-13] incoming session started; sending HELLO commitment.
+12-07 23:13:37.425 28989 31091 D DeviceConnect: [in-13] → hello_commit (cleartext)
+12-07 23:13:37.599 28989 31008 D DeviceConnect: [in-13] ← hello_commit
+12-07 23:13:37.601 28989 31008 D DeviceConnect: [in-13] → hello (cleartext)
+12-07 23:13:37.603 28989 31008 I DeviceConnect: [in-13] session closed.
+12-07 23:13:47.426 28989 31008 W DeviceConnect: [in-13] handshake timed out.
+12-07 23:14:27.297 28989 29833 I DeviceConnect: [in-14] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:14:27.302 28989 29833 I DeviceConnect: [in-14] incoming session started; sending HELLO commitment.
+12-07 23:14:27.305 28989 29833 D DeviceConnect: [in-14] → hello_commit (cleartext)
+12-07 23:14:27.465 28989 29887 D DeviceConnect: [in-14] ← hello_commit
+12-07 23:14:27.467 28989 29887 D DeviceConnect: [in-14] → hello (cleartext)
+12-07 23:14:27.469 28989 29887 I DeviceConnect: [in-14] session closed.
+12-07 23:14:29.320 28989 29833 I DeviceConnect: Rescanning for devices…
+12-07 23:14:29.321 28989 31092 I DeviceConnect: mDNS discovery stopping.
+12-07 23:14:29.325 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:14:29.326 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:14:29.329 28989 31008 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-408bf95c port=38699 type=_metrolist-connect._tcp.
+12-07 23:14:29.330 28989 31008 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:14:29.330 28989 31008 I DeviceConnect: Service discovery started.
+12-07 23:14:29.336 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:14:29.337 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-1712f71f
+12-07 23:14:29.339 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-1712f71f: ALREADY_ACTIVE
+12-07 23:14:29.339 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:14:29.990 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-408bf95c
+12-07 23:14:30.489 28989 29058 D DeviceConnect: mDNS lost metrolist-dK-AImbUB_w2-1712f71f
+12-07 23:14:30.489 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:14:30.490 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-408bf95c
+12-07 23:14:30.492 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:14:30.493 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:14:30.495 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-408bf95c: ALREADY_ACTIVE
+12-07 23:14:30.496 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:14:37.305 28989 30194 W DeviceConnect: [in-14] handshake timed out.
+12-07 23:15:02.786 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:15:09.726 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:15:09.730 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:15:09.731 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:15:17.246 28989 29833 I DeviceConnect: [in-15] incoming WebSocket from 192.168.1.186 (connection accepted).
+12-07 23:15:17.250 28989 29833 I DeviceConnect: [in-15] incoming session started; sending HELLO commitment.
+12-07 23:15:17.252 28989 29833 D DeviceConnect: [in-15] → hello_commit (cleartext)
+12-07 23:15:17.464 28989 31438 D DeviceConnect: [in-15] ← hello_commit
+12-07 23:15:17.465 28989 31438 D DeviceConnect: [in-15] → hello (cleartext)
+12-07 23:15:17.625 28989 30193 I DeviceConnect: [in-15] session closed.
+12-07 23:15:21.931 28989 29058 D DeviceConnect: mDNS lost metrolist-2
+12-07 23:15:27.252 28989 31439 W DeviceConnect: [in-15] handshake timed out.
+12-07 23:15:28.364 28989 30512 I DeviceConnect: mDNS discovery stopping.
+12-07 23:15:28.369 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:15:28.378 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:15:28.390 28989 30512 I DeviceConnect: DeviceConnect disabled.
+12-07 23:15:33.890 28989 28989 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 23:15:33.947 28989 28989 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-ac02069d port=35277 type=_metrolist-connect._tcp.
+12-07 23:15:33.948 28989 28989 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:15:33.949 28989 28989 I DeviceConnect: Service discovery started.
+12-07 23:15:33.951 28989 28989 I DeviceConnect: DeviceConnect enabled on port 35277 (id=dK-AImbUB_w2).
+12-07 23:15:33.957 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:15:34.187 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:15:34.191 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:15:34.193 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:15:34.627 28989 29058 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-ac02069d
+12-07 23:15:34.879 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-ac02069d
+12-07 23:15:34.883 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-ac02069d: ALREADY_ACTIVE
+12-07 23:15:34.884 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:16:04.094 28989 31092 I DeviceConnect: Retrying service discovery after a failure or a missing paired device.
+12-07 23:16:04.095 28989 31092 I DeviceConnect: mDNS discovery stopping.
+12-07 23:16:04.099 28989 29058 I DeviceConnect: mDNS service unregistered.
+12-07 23:16:04.101 28989 29058 D DeviceConnect: mDNS discovery stopped.
+12-07 23:16:04.129 28989 31438 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-0c87dc46 port=35277 type=_metrolist-connect._tcp.
+12-07 23:16:04.130 28989 31438 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:16:04.130 28989 31438 I DeviceConnect: Service discovery started.
+12-07 23:16:04.139 28989 29058 D DeviceConnect: mDNS discovery started.
+12-07 23:16:04.140 28989 29058 D DeviceConnect: mDNS found metrolist-2
+12-07 23:16:04.141 28989 29058 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-ac02069d
+12-07 23:16:04.142 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-2: ALREADY_ACTIVE
+12-07 23:16:04.143 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:16:04.145 28989 29058 W DeviceConnect: mDNS resolve failed for metrolist-dK-AImbUB_w2-ac02069d: ALREADY_ACTIVE
+12-07 23:16:04.146 28989 29058 W DeviceConnect: mDNS resolve failed: ALREADY_ACTIVE
+12-07 23:16:06.054 31690 31713 I DeviceConnect: Anonymous mode: pairing requires confirmation on both devices.
+12-07 23:16:06.188 31690 31713 I DeviceConnect: mDNS register metrolist-dK-AImbUB_w2-29e8a9db port=37505 type=_metrolist-connect._tcp.
+12-07 23:16:06.189 31690 31713 I DeviceConnect: mDNS discover _metrolist-connect._tcp. sdk=29
+12-07 23:16:06.190 31690 31713 I DeviceConnect: Service discovery started.
+12-07 23:16:06.192 31690 31713 I DeviceConnect: DeviceConnect enabled on port 37505 (id=dK-AImbUB_w2).
+12-07 23:16:06.194 31690 31757 D DeviceConnect: mDNS discovery started.
+12-07 23:16:06.821 31690 31757 D DeviceConnect: mDNS found metrolist-2
+12-07 23:16:06.823 31690 31757 I DeviceConnect: mDNS service registered: metrolist-dK-AImbUB_w2-29e8a9db
+12-07 23:16:06.832 31690 31757 D DeviceConnect: mDNS resolved metrolist-2 -> 192.168.1.186:80
+12-07 23:16:06.838 31690 31744 I DeviceConnect: Discovered Metrolist Mini Display @ 192.168.1.186:80
+12-07 23:16:06.841 31690 31744 D DeviceConnect: Auto-connecting to paired device Metrolist Mini Display.
+12-07 23:16:06.863 31690 31744 D DeviceConnect: Connecting to Metrolist Mini Display (192.168.1.186:80)…
+12-07 23:16:07.074 31690 31757 D DeviceConnect: mDNS found metrolist-dK-AImbUB_w2-29e8a9db
+12-07 23:16:07.265 31690 31746 I DeviceConnect: [out-1] outgoing session started; sending HELLO commitment.
+12-07 23:16:07.272 31690 31746 D DeviceConnect: [out-1] → hello_commit (cleartext)
+12-07 23:16:07.273 31690 31746 I DeviceConnect: Outgoing connection to Metrolist Mini Display (192.168.1.186:80) opened.
+12-07 23:16:07.393 31690 31716 D DeviceConnect: [out-1] ← hello_commit
+12-07 23:16:07.400 31690 31716 D DeviceConnect: [out-1] → hello (cleartext)
+12-07 23:16:07.430 31690 31716 D DeviceConnect: [out-1] ← hello
+12-07 23:16:07.446 31690 31716 I DeviceConnect: [out-1] HELLO received; v2 directional session keys derived.
+12-07 23:16:07.455 31690 31716 D DeviceConnect: [out-1] → identity (enc, seq=1)
+12-07 23:16:07.579 31690 31716 D DeviceConnect: [out-1] ← identity (enc, seq=1)
+12-07 23:16:07.588 31690 31716 D DeviceConnect: [out-1] → pair_proof (enc, seq=2)
+12-07 23:16:07.594 31690 31716 D DeviceConnect: [out-1] ← pair_proof (enc, seq=2)
+12-07 23:16:07.609 31690 31716 D DeviceConnect: [out-1] → device_info (enc, seq=3)
+12-07 23:16:07.610 31690 31716 I DeviceConnect: [out-1] paired reconnect accepted for Metrolist Mini Display.
+12-07 23:16:07.632 31690 31716 D DeviceConnect: [out-1] ← device_info (enc, seq=3)
